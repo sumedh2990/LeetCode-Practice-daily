@@ -1,0 +1,23 @@
+3370. Smallest Number With All Set Bits Easy Topics premium lock icon Companies Hint You are given a positive number n. Return the smallest number x greater than or equal to n, such that the binary representation of x contains only set bits 
+Example 1: Input: n = 5 Output: 7 Explanation: The binary representation of 7 is "111". 
+Example 2: Input: n = 10 Output: 15 Explanation: The binary representation of 15 is "1111". 
+Example 3: Input: n = 3 Output: 3 Explanation: The binary representation of 3 is "11". 
+Constraints: 1 <= n <= 1000
+
+public class SmallestAllSetBits {
+    public static int smallestNumberWithAllSetBits(int n) {
+        int x = 1;
+        while ((1 << x) - 1 < n) {
+            x++;
+        }
+        return (1 << x) - 1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(smallestNumberWithAllSetBits(5));  // 7
+        System.out.println(smallestNumberWithAllSetBits(10)); // 15
+        System.out.println(smallestNumberWithAllSetBits(3));  // 3
+        System.out.println(smallestNumberWithAllSetBits(8));  // 15
+    }
+}
+
